@@ -121,3 +121,52 @@ details[open] summary:after{content:'−'}
 @media(max-width:365px){.stageactions{gap:12px}.stageactions .subtle{font-size:14px}.stageactions .tube{font-size:12px;padding:12px 9px}}
 html:has(dialog[open]){overflow:hidden}
 #mixes li a:focus-visible{outline-offset:-2px}
+
+/* Film archive and individual screenings */
+.archivefilters{margin:-4px 0 26px;flex-wrap:wrap}
+#filmquery{width:min(420px,100%);padding:10px 14px}
+#filmquery::placeholder{color:var(--dim)}
+#filmhits{color:var(--gold);padding:0;border:none;background:none}
+#filmhits:empty{display:none}
+.rec[data-film="jaw-drop"] img{object-position:center 22%}
+.rec[data-film="riddim-machine"] img{object-position:center 5%}
+#film[data-slug="jaw-drop"] .poster{object-position:center 21%}
+#film[data-slug="riddim-machine"] .poster{object-position:center 7%}
+#film.feature .mast{font-size:clamp(40px,11.5vw,136px);line-height:1;overflow-wrap:anywhere}
+#film.feature .filmhero .wrap{padding-top:clamp(54px,9vw,115px)}
+#film.feature .filmhero:after{background:linear-gradient(90deg,rgba(15,14,11,.76),transparent 92%),linear-gradient(0deg,var(--ink),transparent 95%)}
+#film button.btn.gold{background:var(--gold);color:var(--ink)}
+#film button.btn.gold:hover{background:var(--bone)}
+#fWatch video{display:block;width:100%;height:100%;object-fit:contain}
+#fWatch .yt.tall{max-width:min(380px,42vh)}
+#fWatch:has(video) .yt.wide{max-width:min(100%,140vh);margin:auto}
+.samplelabel{text-align:center;color:var(--dim);margin-top:14px}
+.cutstill{width:100%;max-height:480px;object-fit:contain;cursor:zoom-in}
+#related{margin:55px 0 20px}
+#moreGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#moreGrid .meta{display:block}
+#film.feature .mstep .thumbs{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}
+@media(max-width:740px){
+ #moreGrid{grid-template-columns:1fr}
+ #film.feature .ledger{grid-template-columns:1fr}
+ #film.feature .ledger>div{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding:9px 12px}
+ #film.feature .ledger>div>div{border:none;padding:0;margin:0}
+ #film.feature .filmhero .wrap{padding-bottom:20px}
+}
+#grid .rec[data-film="zion-bioluminescence"] h3{font-size:23px}
+#grid .rec[data-film="zion-bioluminescence"] .meta{letter-spacing:.02em}
+.rec.open h3::after{content:"\00a0→"}
+.pairing{display:flex;align-items:baseline;justify-content:center;gap:6px 18px;flex-wrap:wrap;text-align:center;margin:22px auto 0}
+.pairing .mono{color:var(--dim)}
+#film.feature .ledger>div>div{padding:0;border:0}
+#film.feature .ledger>div{padding:14px}
+#film.feature .ledger .v{line-height:1.4}
+#film.feature[data-slug="zion-bioluminescence"] .mast{font-size:clamp(28px,9.4vw,113px)}
+@media(max-width:740px){#film.feature .ledger>div{padding:9px 12px}}
+/* A filmstrip scrolls inside its column, never the page. */
+.cut>*,.mstep>*,.ledger>*,.reel figure{min-width:0}
+@media(max-width:720px){
+ .cut,.mstep{grid-template-columns:minmax(0,1fr)}
+ .filmhero h1.mast{overflow-wrap:anywhere}
+ .filmhero .wrap,.mstep{overflow-wrap:break-word}
+}

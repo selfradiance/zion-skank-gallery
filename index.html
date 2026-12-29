@@ -140,7 +140,7 @@ dialog::backdrop{background:rgba(0,0,0,.85)}
 }
 @media (prefers-reduced-motion:reduce){.rec .art img{transition:none}}
 </style>
-<link rel="stylesheet" href="groove.css">
+<link rel="stylesheet" href="groove.css?v=films1">
 </head>
 <body>
 
@@ -284,9 +284,13 @@ dialog::backdrop{background:rgba(0,0,0,.85)}
   </div></section>
 
   <section id="films"><div class="wrap">
-    <div class="sechead"><h2>Film archive</h2><span class="mono soon"><span id="cFilms"></span> · <span id="cRuntime"></span> · Sep–Nov 2026</span></div>
+    <div class="sechead"><h2>Film archive</h2><span class="mono soon"><span id="cFilms"></span> · <span id="cRuntime"></span> · Sep–Dec 2026</span></div>
+    <div class="musicfilters archivefilters">
+      <input type="search" id="filmquery" aria-label="Search the film archive" aria-controls="grid" placeholder="Search films by title, style or scene">
+      <span class="mono" id="filmhits" role="status"></span>
+    </div>
     <div class="grid" id="grid"></div>
-    <button class="morefilms" hidden aria-controls="grid" aria-expanded="false" id="expand">Show all 38 films ↓</button>
+    <button class="morefilms" hidden aria-controls="grid" aria-expanded="false" id="expand">Show all films ↓</button>
   </div></section>
 
   <section id="zion"><div class="wrap meet">
@@ -373,6 +377,7 @@ dialog::backdrop{background:rgba(0,0,0,.85)}
   <section id="making"><div class="wrap">
     <div class="sechead"><h2>How it was made</h2><span class="mono soon">In the order it happened</span></div>
     <div class="making" id="fSteps"></div>
+    <aside id="related" hidden><div class="sechead"><h2>More films</h2><a class="goldlink mono" href="#films">All films ↗</a></div><div class="grid" id="moreGrid"></div></aside>
     <div class="pager mono" id="fPager"></div>
   </div></section>
 </main>
@@ -385,6 +390,7 @@ dialog::backdrop{background:rgba(0,0,0,.85)}
 <a target="_blank" rel="noopener" id="cliplink" class="tube">Listen to the full mix on YouTube ↗</a></dialog>
 <dialog id="lb"><img id="lbImg" alt=""></dialog>
 
+<script src="film-archive.js"></script>
 <script>
 const ASSETS={"rasta-vibes":{"shape": "wide", "frames": ["f00_0", "f01_2", "f02_5", "f03_8", "f04_10", "f05_13", "f06_16", "f07_18", "f08_21", "f09_24", "f10_26", "f11_29", "f12_31", "f13_34"], "refs": [["zion", "The look: long black coat, red, gold and green scarf"], ["stills", "All 22 stills, black and white with only the rasta colours"]], "boards": []},"zion-fight":{"shape": "wide", "frames": ["f00_0", "f01_8", "f02_16", "f03_25", "f04_33", "f05_41", "f06_50", "f07_58", "f08_66", "f09_75", "f10_83", "f11_91", "f12_100", "f13_108", "f14_116"], "refs": [["zion", "Zion in the aikido jacket, black hakama and headband"], ["raiders", "The raiders: silver bomber jackets, mirrored visors"], ["wrestler", "The heavyweight with the gold visor"], ["stills", "The eight stills, two per clip"]], "boards": []},"sound-clash":{"shape": "wide", "frames": ["f00_0", "f01_7", "f02_14", "f03_21", "f04_28", "f05_35", "f06_43", "f07_50", "f08_57", "f09_64", "f10_71", "f11_78", "f12_85", "f13_92", "f14_99"], "refs": [["zion", "Zion in his kung-fu jacket, red sash and headband"], ["crew", "The crew: loudspeaker-cone masks, black tracksuits"], ["boss", "The boss: white coat and a brass horn-speaker helmet"], ["stills", "The eight stills, two per clip"]], "boards": []},"zion-breakdance-2":{"shape": "wide", "frames": ["f00_0", "f01_8", "f02_16", "f03_24", "f04_32", "f05_40", "f06_48", "f07_56", "f08_64", "f09_72", "f10_80", "f11_88", "f12_96", "f13_104", "f14_112"], "refs": [["zion", "The character sheet, carried over from Zion Breakdance"], ["stills", "The eight Seedream stills, one per clip, as gravity fails"]], "boards": []},"zion-skate-3":{"shape": "wide", "frames": ["f00_0", "f01_2", "f02_4", "f03_6", "f04_9", "f05_11", "f06_13", "f07_15", "f08_18", "f09_20", "f10_22", "f11_25", "f12_27", "f13_29"], "refs": [["zion", "The new look: yellow rain jacket, striped socks, headlamp"], ["stills", "The six stills: street, manhole, splash, ceiling, alligator, storm drain"]], "boards": []},"zion-breakdance":{"shape": "wide", "frames": ["f00_0", "f01_2", "f02_4", "f03_6", "f04_9", "f05_11", "f06_13", "f07_15", "f08_18", "f09_20", "f10_22", "f11_24", "f12_27", "f13_29"], "refs": [["zion", "Old-school breaker: striped beanie, track jacket, shell-toes"], ["stills", "The six move stills: platform, cypher, windmill, headspin, airflare, freeze"]], "boards": []},"zion-skate-2":{"shape": "wide", "frames": ["f00_0", "f01_2", "f02_4", "f03_6", "f04_8", "f05_10", "f06_13", "f07_15", "f08_17", "f09_19", "f10_21", "f11_23", "f12_26", "f13_28"], "refs": [["turnaround", "Reference 1: the turnaround sheet, same as Zion Skate"], ["hero", "Reference 2: the neon night hero still"]], "boards": []},"freedom-dance":{"shape":"wide","frames":["f00_1","f01_9","f02_17","f03_25","f04_36","f05_48","f06_57","f07_72","f08_86","f09_99","f10_118","f11_127","f12_139","f13_160","f14_196"],"refs":[["zion","Zion in white, painted from four sides"],["faces","His expressions, all variations on a grin"],["poses","The two poses this film needed: the hand on the gate, and the head back laughing"],["gatekeeper","The gatekeeper, redrawn after the first design came out looking like a police officer"],["stills","Six of the 23 start frames"]],"boards":[]},"paper-jungle": {"shape": "wide", "frames": ["f00_0", "f01_6", "f02_12", "f03_15", "f04_36", "f05_46", "f06_52", "f07_57", "f08_75", "f09_85", "f10_100", "f11_108", "f12_114", "f13_135", "f14_179"], "refs": [["zion", "Zion as a jungle explorer, drawn as a pop-up cut-out"], ["cast", "The jungle cast: croc, lion crew, monkeys, toucan and parrots"], ["stills", "Six of the 13 page backgrounds"], ["cutouts", "Cut-outs drawn on magenta, so code can lift them off the page"]], "boards": []},"dubby-dubby-sound-live": {"shape": "wide", "frames": ["f00_0", "f01_5", "f02_40", "f03_60", "f04_65", "f05_80", "f06_115", "f07_130", "f08_150", "f09_170", "f10_205", "f11_215", "f12_230", "f13_250", "f14_315"], "refs": [["zion", "Zion in his live stage jacket"], ["band", "The skeleton band: drummer, bassist and horn player"], ["stills", "Six of the 12 start frames"]], "boards": []},"claudia-learns-to-be-human": {"shape": "wide", "frames": ["f00_0", "f01_2", "f02_15", "f03_20", "f04_32", "f05_35", "f06_47", "f07_52", "f08_67", "f09_72", "f10_85", "f11_90", "f12_95", "f13_107", "f14_117"], "refs": [["claudia", "Claudia, an AI on her first day as a human"], ["zion", "Zion in his leaf-print shirt"], ["cast", "The people she meets on the street"], ["stills", "Six of the 48 stills"]], "boards": []},"no-refunds":{"shape": "wide", "frames": ["f00_0", "f01_3", "f02_12", "f03_21", "f04_31", "f05_39", "f06_45", "f07_51", "f08_61", "f09_65", "f10_73", "f11_80", "f12_83", "f13_94", "f14_108"], "refs": [["claudia", "Claudia, the porcelain doll prize"], ["zion", "Zion the trick-or-treater"], ["faces", "His faces"], ["prizes", "The ghoul prizes"], ["machine", "The candy machine"], ["stills", "Six of the 66 stills"]], "boards": []},"last-bus-to-nowhere":{"shape": "wide", "frames": ["f00_1", "f01_7", "f02_13", "f03_31", "f04_37", "f05_43", "f06_49", "f07_61", "f08_67", "f09_73", "f10_85", "f11_91", "f12_97", "f13_109", "f14_127"], "refs": [["claudia", "Claudia, the driver"], ["zion", "Zion the conductor"], ["faces", "His faces"], ["passengers", "The passengers: the headless commuter and the dummy choir"], ["bus", "The bus, inside and out"], ["stills", "Six of the 65 stills"]], "boards": []},"no-creation":{"shape": "wide", "frames": ["f00_2", "f01_6", "f02_10", "f03_18", "f04_26", "f05_42", "f06_50", "f07_58", "f08_74", "f09_90", "f10_110", "f11_130", "f12_138", "f13_186", "f14_206"], "refs": [["zion", "Zion the projectionist"], ["faces", "His laughing faces"], ["mothball", "Mothball, the seeker cat"], ["film-cast", "The film inside the film"], ["stills", "Six of the 98 stills"]], "boards": []},"dead-air":{"shape": "wide", "frames": ["f00_1", "f01_3", "f02_21", "f03_27", "f04_36", "f05_45", "f06_48", "f07_54", "f08_63", "f09_69", "f10_75", "f11_84", "f12_108", "f13_111", "f14_135"], "refs": [["claudia", "Claudia, the host"], ["zion", "Zion, risen from the coffin"], ["ghouls", "The ghouls: the drowned bride, the faceless guest, the candle-head butler"], ["stills", "Six of the 55 stills"]], "boards": []},"graveyard-shift":{"shape": "wide", "frames": ["f00_1", "f01_5", "f02_14", "f03_18", "f04_28", "f05_41", "f06_45", "f07_52", "f08_65", "f09_75", "f10_87", "f11_90", "f12_106", "f13_120", "f14_137"], "refs": [["caretaker", "The caretaker"], ["marisol", "Marisol, the ghoul bride"], ["couple", "The two of them"], ["stills", "Six of the 56 stills"]], "boards": []},"one-more-photo":{"shape": "wide", "frames": ["f00_1", "f01_5", "f02_12", "f03_17", "f04_20", "f05_30", "f06_35", "f07_42", "f08_46", "f09_52", "f10_58", "f11_70", "f12_80", "f13_95", "f14_112"], "refs": [["zion", "Zion's rude boy sheet"], ["creature", "The camera-headed creature"], ["booth", "The booth, outside and in"], ["stills", "Six of the 62 stills"]], "boards": []},"skank-pon-di-pavement":{"shape": "wide", "frames": ["f00_1", "f01_9", "f02_17", "f03_34", "f04_46", "f05_52", "f06_60", "f07_72", "f08_80", "f09_100", "f10_112", "f11_129", "f12_145", "f13_163", "f14_196"], "refs": [["turnaround", "Reference 1: the hip hop Zion turnaround"], ["poses", "His dance poses"], ["stills", "The seven hero stills, dawn to night"]], "boards": []},"mid-atlantic-dub":{"shape": "wide", "frames": ["f00_4", "f01_10", "f02_20", "f03_26", "f04_35", "f05_45", "f06_56", "f07_62", "f08_75", "f09_88", "f10_100", "f11_117", "f12_133", "f13_150", "f14_171"], "refs": [["captain", "The captain turnaround"], ["crew", "The crew: racer, clerk and robot"], ["world-west", "World collage: the fast West"], ["world-middle", "World collage: the golden middle"], ["world-festival", "World collage: the sea festival"], ["stills", "Twelve of Grok's 72 stills"]], "boards": []},"zion-motocross":{"shape": "wide", "frames": ["f00_0", "f01_3", "f02_6", "f03_10", "f04_12", "f05_15", "f06_18", "f07_21", "f08_23", "f09_27", "f10_30", "f11_33", "f12_36", "f13_39"], "refs": [["turnaround", "Reference 1: the turnaround sheet"], ["hero", "Reference 2: the hero still"]], "boards": []},"sound-system-intelligence":{"shape": "wide", "frames": ["f00_0", "f01_2", "f02_8", "f03_12", "f04_16", "f05_20", "f06_27", "f07_48", "f08_57", "f09_79", "f10_100", "f11_122", "f12_129", "f13_141", "f14_146"], "refs": [["stills-1", "Stills batch 1"], ["stills-2", "Stills batch 2"], ["stills-3", "Stills batch 3"], ["stills-4", "Stills batch 4"]], "boards": []},"zion-skate":{"shape": "wide", "frames": ["f00_0", "f01_2", "f02_4", "f03_6", "f04_8", "f05_10", "f06_12", "f07_14", "f08_17", "f09_19", "f10_21", "f11_23", "f12_25", "f13_27"], "refs": [["turnaround", "Reference 1: the turnaround sheet"], ["hero", "Reference 2: the hero still"]], "boards": []},"bone-to-pick":{"shape": "wide", "frames": ["f00_1", "f01_8", "f02_15", "f03_16", "f04_25", "f05_33", "f06_42", "f07_50", "f08_55", "f09_69", "f10_74", "f11_76", "f12_81", "f13_85"], "refs": [["zion-fight-poses", "Zion's fight poses"], ["harvester", "The Harvester's fight poses"], ["ring", "The moonlit carnival ring"], ["crow", "The crow"], ["ls01-image", "The first-chorus lip-sync still"]], "boards": [["board-01", "Board 1 · the crow's-eye dive to the first uppercut"], ["board-02", "Board 2 · the hook, the turnbuckle, the rope spring"], ["board-03", "Board 3 · the charge, the corner crash, the loose lace"], ["board-04", "Board 4 · the pull, the burst, the pumpkin lands"]]},"shadow-takes-a-solo":{"shape":"wide","frames":["f00_1","f01_4","f02_6","f03_18","f04_31","f05_42","f06_50","f07_78","f08_92","f09_105","f10_110","f11_133","f12_140","f13_161","f14_166"],"refs":[["source-clip","One of the six Seedance source clips"],["lipsync","The five lip-sync clips"]],"boards":[]},"fetch":{"shape":"wide","frames":["f00_4","f01_9","f02_12","f03_23","f04_27","f05_31","f06_41","f07_61","f08_94","f09_101","f10_132","f11_135"],"refs":[["grok-first","Grok's version, made first"],["look-test","Claude's look test"]],"boards":[]},"neon-duppy-dance":{"shape":"wide","frames":["f00_2","f01_9","f02_15","f03_21","f04_27","f05_34","f06_40","f07_46","f08_52","f09_59","f10_65","f11_71"],"refs":[["ref-01","Neon Skeleton DJ Turnaround Collage"]],"boards":[["board-01","Neon Skeleton Dancehall Splash"],["board-02","Neon Skeleton Reggae Rave"],["board-03","Neon Skeleton Dancehall Groove"],["board-04","Neon Reggae Skeleton Singer"],["board-05","Neon Skeleton Basswave Dance Party"],["board-06","Neon Skeleton Sound System Dance"],["board-07","Neon Skeleton Reggae Street Party"],["board-08","Neon Ghost Reggae Party"],["board-09","Neon Ghost Dancehall Party"]]},"sound-system-mech":{"shape":"portrait","frames":["f00_1","f01_5","f02_9","f03_13","f04_17","f05_21","f06_25","f07_29"],"refs":[["ref-01","Meshy Zion full body first look"],["ref-02","Meshy Zion set 2 A-pose Halloween pilot"]],"boards":[]},"fractal-zion":{"shape":"wide","frames":["f00_0","f01_2","f02_4","f03_6","f04_8","f05_10","f06_11","f07_13"],"refs":[["ref-01","Fractal Reggae Skull Portrait"],["ref-02","Fractal Reggae Skeleton Portrait"],["ref-03","mandelbulb_reference_frame"]],"boards":[]},"bloodstream":{"shape":"tall","frames":["f00_2","f01_8","f02_13","f03_19","f04_24","f05_30","f06_35","f07_40","f08_46","f09_51","f10_57","f11_62"],"refs":[["ref-01","Miss Ivy’s Six Studio Expressions"],["ref-02","Nanobot Adventures in Six Panels"],["ref-03","Zion Skank_ Six-Panel Character Pose Sheet"],["ref-04","bloodstream_blender_still"]],"boards":[["board-01","Zion’s Nanobot Tea Adventure"],["board-02","Nanobot Journey Through the Artery"],["board-03","Clearing the Way to Joy"],["board-04","Miss Ivy’s 110th Birthday Celebration"]]},"who-you-callin-scary":{"shape":"tall","frames":["f00_2","f01_8","f02_13","f03_19","f04_25","f05_30","f06_36","f07_41","f08_47","f09_52","f10_58","f11_64"],"refs":[["ref-01","Rasta Skeleton Puppet Character Turnaround"],["ref-02","Six-Panel Vintage Ghost Puppet Sheet"],["ref-03","Four Views of a Haunted House"]],"boards":[["board-01","A Skeleton’s Haunted House Move"],["board-02","Skeleton’s Haunted House Surprise"],["board-03","Chill Skeleton’s Haunted House Groove"],["board-04","Ghostly Bedtime Dance Party"]]},"respawn":{"shape":"wide","frames":["f00_8","f01_26","f02_44","f03_61","f04_79","f05_97","f06_115","f07_132","f08_150","f09_168","f10_186","f11_203"],"refs":[["ref-01","Zion Hip Hop Clean"],["ref-02","ref-02 Zion Poses"],["ref-03","RESPAWN LEVEL MAP"],["ref-04","ref-03 Skank Island"],["ref-05","ref-04 Volcano"],["ref-06","ref-05 Rooftop and Ice"],["ref-07","ref-06 Big Boulda"],["ref-08","ref-07 Continue"]],"boards":[["board-01","Board 01 - Press Start"],["board-02","Board 02 - Skank Island"],["board-03","Board 03 - Bounce Pad"],["board-04","Board 04 - Dominoes"],["board-05","Board 05 - Rooftop Run"],["board-06","Board 06 - Skull Keeps Running"],["board-07","Board 07 - Lava"],["board-08","Board 08 - Record Press"],["board-09","Board 09 - Ice Peak"],["board-10","Board 10 - Ice Cube"],["board-11","Board 11 - Continue"],["board-12","Board 12 - Big Boulda"],["board-13","Board 13 - Life 99"],["board-14","Board 14 - Every Life"],["board-15","Board 15 - Victory Lap"],["board-16","Board 16 - New Record"]]},"multiverse":{"shape":"wide","frames":["f00_1","f01_5","f02_9","f03_13","f04_17","f05_20","f06_24","f07_28","f08_32","f09_35","f10_39","f11_43"],"refs":[],"boards":[]},"one-drop":{"shape":"wide","frames":["f00_9","f01_29","f02_49","f03_69","f04_89","f05_109","f06_130","f07_150","f08_170","f09_190","f10_210","f11_230"],"refs":[["ref-01","ref-01-zion-turnaround"],["ref-02","ref-02-zion-faces"],["ref-03","ref-03-zion-poses"],["ref-04","ref-04-mute"],["ref-05","ref-05-robots"],["ref-06","ref-06-mech"],["ref-07","ref-07-city"],["ref-08","ref-08-locations"]],"boards":[["board-01","Board 01 - City of Silence"],["board-02","Board 02 - Drop the Needle"],["board-03","Board 03 - Grey Pon Everything"],["board-04","Board 04 - Wake Up"],["board-05","Board 05 - The First Drop"],["board-06","Board 06 - Everybody Get Down"],["board-07","Board 07 - The Army"],["board-08","Board 08 - Transform"],["board-09","Board 09 - Mech Battle"],["board-10","Board 10 - Face to Face"],["board-11","Board 11 - The Duel"],["board-12","Board 12 - Aftermath"],["board-13","Board 13 - Every Heart"],["board-14","Board 14 - Robot an di Rude Boy"],["board-15","Board 15 - Whole World"],["board-16","Board 16 - Music Is Good"]]},"shake-it-loose-live":{"shape":"wide","frames":["f00_12","f01_38","f02_63","f03_89","f04_115","f05_141","f06_167","f07_192","f08_218","f09_244","f10_270","f11_295"],"refs":[],"boards":[["board-01","_original thumbnail v2"],["board-02","actionboard #1"],["board-03","actionboard #2"],["board-04","actionboard #3"],["board-05","actionboard 4"],["board-06","aerial behind crowd"],["board-07","band and crowd ending"],["board-08","band best"],["board-09","bassist"],["board-10","behind band show end"],["board-11","crowd actionboard"],["board-12","crowd front"],["board-13","drummer action"],["board-14","drummer"],["board-15","guitar medium"],["board-16","guitar single"],["board-17","guitarist action"],["board-18","medium shot for lipsync"],["board-19","zion singing"]]},"jah-jah-blues":{"shape":"wide","frames":["f00_5","f01_17","f02_29","f03_40","f04_52","f05_64","f06_75","f07_87","f08_99","f09_110","f10_122","f11_134","f12_145","f13_157","f14_169","f15_180"],"refs":[["zion-skank-stitch-for-jah-jah-blues","Zion in stitched felt"],["ref-01-zion","Zion's expressions"],["ref-02-blues","The Blues"],["ref-03-neighbors-v2","The neighbours"],["ref-04-town","The town, gray and colour"]],"boards":[["board-01","Board 1"],["board-02","Board 2"],["board-03","Board 3"],["board-04","Board 4"],["board-05","Board 5"],["board-06","Board 6"],["board-07","Board 7"],["board-08","Board 8"],["board-09","Board 9"],["board-10","Board 10"],["board-11","Board 11"],["board-12","Board 12"],["board-13","Board 13"],["board-14","Board 14"]]},"specimen-scan":{"shape":"portrait","frames":["f00_2","f01_7","f02_12","f03_17","f04_22","f05_27","f06_32","f07_37","f08_42","f09_47","f10_52","f11_57"],"refs":[["look-test","Look test: surface scan and x-ray"],["rig","The rigged Zion, Mixamo test"]],"boards":[]},"bones-first":{"shape":"wide","frames":["f00_7","f01_16","f02_27","f03_44","f04_60","f05_72","f06_83","f07_93","f08_99","f09_108","f10_116","f11_124","f12_131"],"refs":[["look-test","Look test: one frame from every world"]],"boards":[]},"made-of-bass":{"shape":"wide","frames":["f00_3","f01_10","f02_14","f03_16","f04_22","f05_30","f06_40","f07_48","f08_55","f09_57","f10_62","f11_68","f12_71"],"refs":[["chatgpt-first","ChatGPT's version, made first"],["look-test","Claude's look test"]],"boards":[]}};
 const FILMS=[
@@ -852,14 +858,25 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'
 const cap=s=>esc(CAP[s]||s.replace(/^Board (\d+) - /,'$1 · ').replace(/_/g,' '));
 const ts=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 
+if(typeof archiveFeatures !== 'undefined'){
+  FILMS.unshift(...archiveFeatures.map(([f])=>f));
+  for(const [f,p,a] of archiveFeatures){
+    PAGES[f.slug]=p; ASSETS[f.slug]=a;
+  }
+  for(const [slug,duration] of Object.entries(filmSamples)){
+    PAGES[slug].excerpt=duration;
+  }
+  PAGES['claudia-learns-to-be-human'].related=['claudia-gets-laid-off'];
+}
+
 /* Catalogue counts, worked out from FILMS so they can't go stale. */
 (()=>{const secs=FILMS.reduce((t,f)=>{const [m,s]=f.len.split(':').map(Number);return t+m*60+s;},0);
  const el=id=>document.getElementById(id);
  if(el('cFilms')) el('cFilms').textContent=FILMS.length+' films';
- if(el('cRuntime')) el('cRuntime').textContent=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0')+' of video';})();
+ if(el('cRuntime')) el('cRuntime').textContent=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0')+' total runtime';})();
 const grid=document.getElementById('grid');
 grid.innerHTML=FILMS.map(f=>`
- <a class="rec open" href="#${f.slug}">
+ <a class="rec open" data-film="${f.slug}" href="#${f.slug}">
   <div class="art"><img src="assets/thumbs/${f.slug}.jpg" alt="${esc(f.t)}" loading="lazy"><span class="cat mono">${f.n}</span>${f.chip?`<span class="chip mono">${f.chip}</span>`:''}</div>
   <div class="meta mono"><span>${f.style}</span><span>${f.len}</span></div>
   <h3>${esc(f.t)}</h3><p>${esc(f.d)}</p>
@@ -872,25 +889,69 @@ function gallery(slug,kind){
 }
 function render(slug){
   const p=PAGES[slug], a=ASSETS[slug], f=FILMS.find(x=>x.slug===slug), i=FILMS.indexOf(f);
+  $('film').classList.toggle('feature',!!p.related || !!p.excerpt);
+  $('film').dataset.slug=slug;
   document.title=f.t+' · Zion Skank Gallery';
   $('fPoster').src=`assets/${slug}/${p.poster||'poster.jpg'}`;
-  const v=$('filmVid'); v.src=`assets/${slug}/loop.mp4`; v.poster=$('fPoster').src;
+  const v=$('filmVid'); v.poster=$('fPoster').src;
+  v.hidden=!!p.excerpt;
+  if(!v.hidden) v.src=`assets/${slug}/loop.mp4`;
+  else {v.pause();v.removeAttribute('src');}
   $('fPoster').style.opacity=v.style.opacity=p.heroDim||'';
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
   $('fKick').textContent=p.kick; $('fTitle').innerHTML=p.title; $('fLede').textContent=p.lede;
   const live=p.yt&&p.pub!==false;
   $('fActions').innerHTML=(live?`<a class="btn gold" href="https://www.youtube.com/watch?v=${p.yt}" target="_blank" rel="noopener">Watch on YouTube</a>`:`<span class="btn off">${p.soon?'Premieres October 26':'On YouTube soon'}</span>`)+(p.play?`<a class="btn" href="${p.play}">Play with the sand</a>`:'')+(p.src?`<a class="btn" href="${p.src.url}" target="_blank" rel="noopener">${esc(p.src.label)}</a>`:'')+`<button class="btn" type="button" id="toMaking">How it was made</button>`;
+  if(!live && p.excerpt){
+    const button=document.createElement('button');
+    button.type='button';button.className='btn gold';
+    button.textContent='▶ Play '+p.excerpt+'s preview';
+    button.onclick=()=>{
+      const player=$('fWatch').querySelector('video');
+      player.scrollIntoView({block:'center'});
+      player.focus({preventScroll:true});
+      player.play().catch(()=>{});
+    };
+    $('fActions').firstElementChild.replaceWith(button);
+  }
   $('toMaking').onclick=()=>$('making').scrollIntoView({behavior:'smooth'});
   $('fLedger').innerHTML=p.ledger.map(([k,val])=>`<div><div class="mono k">${k}</div><div class="v">${esc(val)}</div></div>`).join('');
   const shape=a.shape, ytShape=p.ytShape||shape;
   $('fWatch').innerHTML=live
     ?`<div class="yt ${ytShape}"><iframe src="https://www.youtube-nocookie.com/embed/${p.yt}" title="${esc(f.t)} on YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
     :`<div class="yt soonbox ${shape}"><img src="assets/${slug}/${p.poster||'poster.jpg'}" alt=""><div class="mono">${p.soon||'Full film coming to YouTube'}</div></div>`;
+  if(!live && p.excerpt){
+    const src='preview.mp4';
+    const caption=`${p.excerpt}-second preview`;
+    $('fWatch').innerHTML=`<div class="yt ${shape}"><video controls playsinline preload="none" poster="assets/${slug}/poster.jpg" src="assets/${slug}/${src}" aria-label="${esc(f.t)} · ${caption}"></video></div><div class="samplelabel mono">${caption} · Film length ${f.len}</div>`;
+  }
+  const pairings={
+    'zion-kinetic-tech':'Electro Funk','zion-xerox':'Electric Blues','jaw-drop':'Hip Hop · Heavy Bass',
+    'zion-bioluminescence':'Ambient Dub','dubplate-rider':'Psychedelic Dub','zion-stylized-montage':'Funk Dub · Bass and Echo',
+    'riddim-machine':'Jazz · Dub Jazz Vibes','claudia-gets-laid-off':'Funk · Skank and Bass',
+    'turtle-reef':'Ambient Dub','jungle-temple':'Afrobeats','five-worlds':'Psychedelic Dub',
+    'ghost-train':'Newgrass · Front Porch Dub','world-hop':'Funk Dub · Deep Bass',
+    'zion-fight':'Roots G-Funk','rasta-vibes':'Electro Funk','zion-breakdance':'Hip Hop · Heavy Bass'
+  };
+  const mix=[...document.querySelectorAll('#mixlist a span')].find(el=>el.textContent===pairings[slug]);
+  if(mix){
+    const pairing=document.createElement('div');
+    pairing.className='pairing';
+    const link=mix.parentElement.cloneNode(false);
+    link.textContent=pairings[slug]+' · Full mix on YouTube ↗';
+    link.className='goldlink';
+    pairing.innerHTML='<span class="mono">Pair this film with</span>';
+    pairing.append(link);$('fWatch').append(pairing);
+  }
   $('fReelNote').textContent=`${a.frames.length} frames from the finished cut`;
   const reel=$('reel'); reel.className='reel '+shape;
-  reel.innerHTML=a.frames.map(fr=>{const s=+fr.split('_')[1];return `<figure><img src="assets/${slug}/frames/${fr}.jpg" alt="Frame at ${ts(s)}" loading="lazy" data-zoom><figcaption class="mono">${ts(s)}</figcaption></figure>`}).join('');
+  reel.innerHTML=a.frames.map(fr=>{const s=+fr.split('_')[1],cue=ts(s);return `<figure><img src="assets/${slug}/frames/${fr}.jpg" alt="${esc(f.t)} · ${esc(cue)}" loading="lazy" data-zoom><figcaption class="mono">${esc(cue)}</figcaption></figure>`}).join('');
   $('fSteps').innerHTML=p.steps.map(([h,body],k)=>`<div class="mstep"><div><div class="mono n">Step ${k+1}</div><h3>${h}</h3></div><div>${body.replace('[[refs]]',gallery(slug,'refs')).replace('[[boards]]',gallery(slug,'boards'))}${k===p.steps.length-1?`<div class="credits mono" style="margin-top:14px">${p.credits.map(c=>`<span>${c}</span>`).join('')}</div>`:''}</div></div>`).join('');
+  const picks=(p.related||[]).map(id=>FILMS.find(f=>f.slug===id)).filter(Boolean);
+  $('related').hidden=!picks.length;
+  $('moreGrid').innerHTML=picks.map(item=>`<a class="rec open" data-film="${item.slug}" href="#${item.slug}"><div class="art"><img loading="lazy" src="assets/thumbs/${item.slug}.jpg" alt=""></div><h3>${esc(item.t)}</h3><div class="meta mono">${item.style} · ${item.len}</div></a>`).join('');
   renderCuts(slug,f);
+  document.querySelectorAll('#film [data-zoom]').forEach(im=>{im.tabIndex=0;im.setAttribute('role','button')});
   const newer=FILMS[i-1], older=FILMS[i+1];
   $('fPager').innerHTML=`<span>${newer?`<a href="#${newer.slug}">← ${esc(newer.t)}</a>`:''}</span><a href="#films">All films</a><span>${older?`<a href="#${older.slug}">${esc(older.t)} →</a>`:''}</span>`;
 }
@@ -907,12 +968,16 @@ function renderCuts(slug,f){
   $('cutsHead').textContent=pg.cutsHead||(multi?'The recuts':`${list[0].by}'s cut`);
   $('cutsNote').textContent=pg.cutsNote||(multi?'Same show, two editors':'Same song, same clips, a different editor');
   $('cutsBody').innerHTML=list.map(c=>{const base=`assets/${slug}/${c.key}/`;
-    return `<div class="cut"><div class="cutplay">${player(c.yt,c.pub,c.shape,base+c.frames[Math.min(2,c.frames.length-1)]+'.jpg',c.soon,f.t+' ('+c.by+')')}</div>
+    const stillsOnly=!c.yt && pg.excerpt;
+    return `<div class="cut"><div class="cutplay">${stillsOnly?`<img class="cutstill" loading="lazy" data-zoom src="${base}${c.frames[Math.min(2,c.frames.length-1)]}.jpg" alt="${esc(c.name)}">`:player(c.yt,c.pub,c.shape,base+c.frames[Math.min(2,c.frames.length-1)]+'.jpg',c.soon,f.t+' ('+c.by+')')}</div>
     <div class="cuttext"><div class="mono kicker">${c.by} · ${esc(c.name)}</div><p>${esc(c.text)}</p>
     <div class="reel mini ${c.shape}">${c.frames.map(fr=>{const s=+fr.split('_')[1];return `<figure><img src="${base}${fr}.jpg" alt="${c.by}'s cut at ${ts(s)}" loading="lazy" data-zoom><figcaption class="mono">${ts(s)}</figcaption></figure>`}).join('')}</div></div></div>`}).join('');
 }
 
 const lb=$('lb'),lbImg=$('lbImg');
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-zoom]')){e.preventDefault();e.target.click();}
+});
 document.addEventListener('click',e=>{const im=e.target.closest('[data-zoom]');if(im){lbImg.src=im.src;lbImg.alt=im.alt;lb.showModal();}});
 lb.addEventListener('click',()=>lb.close());
 
@@ -920,8 +985,10 @@ const home=$('home'),film=$('film');
 function route(){
   if($('clip').open) $('clip').close();
   let h=decodeURIComponent(location.hash.slice(1));
+  if($('lb').open)$('lb').close();
   if(h==='making') h='jah-jah-blues';
   const isFilm=Object.hasOwn(PAGES,h);
+  document.querySelectorAll('#fWatch video').forEach(v=>v.pause());
   if(!isFilm && !film.hidden){ $('fWatch').replaceChildren(); $('cutsBody').replaceChildren(); }
   home.hidden=isFilm; film.hidden=!isFilm;
   if(isFilm){ render(h); if(location.hash==='#making') $('making').scrollIntoView(); else window.scrollTo(0,0); }
@@ -931,6 +998,6 @@ function route(){
 addEventListener('hashchange',route); route();
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause();});}
 </script>
-<script src="groove.js"></script>
+<script src="groove.js?v=films1"></script>
 </body>
 </html>

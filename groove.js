@@ -49,3 +49,26 @@
     img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}};
   }
 })();
+
+(() => {
+  const input=document.getElementById('filmquery');
+  if(!input)return;
+  const grid=document.getElementById('grid'), more=document.getElementById('expand');
+  const records=Array.from(grid.children);
+  const search=records.map(card=>card.textContent.toLowerCase());
+  let collapsed=grid.classList.contains('condensed');
+  function findFilms(){
+    const q=input.value.trim().toLowerCase(), words=q.split(/\s+/);
+    if(!more.hidden) collapsed=grid.classList.contains('condensed');
+    grid.classList.toggle('condensed',!q&&collapsed);
+    more.hidden=Boolean(q);
+    let count=0;
+    records.forEach((card,i)=>{
+      card.hidden=!words.every(word=>search[i].includes(word));
+      if(!card.hidden)count++;
+    });
+    document.getElementById('filmhits').textContent=!q?'':count?count+(count===1?' film':' films'):'No films found. Try a title or style.';
+  }
+  input.addEventListener('input',findFilms);
+  findFilms();
+})();
