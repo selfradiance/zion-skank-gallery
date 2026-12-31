@@ -170,3 +170,7 @@ html:has(dialog[open]){overflow:hidden}
  .filmhero h1.mast{overflow-wrap:anywhere}
  .filmhero .wrap,.mstep{overflow-wrap:break-word}
 }
+#groove .styles-link{display:inline-block;margin-top:24px;font-size:14px}
+#mixlist li:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;border-bottom:1px solid var(--rule)}
+#mixlist li a{border-bottom:0}
+#mixlist li a:hover small{text-decoration:underline}
