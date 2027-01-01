@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>Skank Rhythm | Zion Skank</title>
+<meta name="description" content="Tap the skank with Zion Skank. A 100-second reggae rhythm game: red shades, gold downbeats, green combos.">
+<link rel="canonical" href="https://zionskank.com/game/">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/icon-32.png">
+<link rel="apple-touch-icon" href="../assets/brand/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zion Skank">
+<meta property="og:title" content="Skank Rhythm | Zion Skank">
+<meta property="og:description" content="Tap the skank with Zion Skank. A 100-second reggae rhythm game timed to the real beat.">
+<meta property="og:url" content="https://zionskank.com/game/">
+<meta property="og:image" content="https://zionskank.com/game/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Skank Rhythm: Zion Skank dancing beside falling reggae notes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Skank Rhythm | Zion Skank">
+<meta name="twitter:description" content="Tap the skank with Zion Skank. A 100-second reggae rhythm game timed to the real beat.">
+<meta name="twitter:image" content="https://zionskank.com/game/og.jpg">
+<meta name="theme-color" content="#0c0b09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="stage" aria-hidden="true"></canvas>
+
+    <header class="hud" id="hud" hidden>
+      <div class="hud-left">
+        <div class="brandline">SKANK RHYTHM</div>
+        <div class="scoreline"><span id="scoreVal">0</span></div>
+      </div>
+      <div class="hud-mid">
+        <div class="combo" id="comboVal">0</div>
+        <div class="combo-label">COMBO</div>
+      </div>
+      <div class="hud-right">
+        <button type="button" class="iconbtn" id="muteBtn" aria-pressed="false" aria-label="Mute music">SOUND ON</button>
+        <a class="iconbtn homelink" href="../">SITE</a>
+      </div>
+    </header>
+
+    <div class="judgment" id="judgment" hidden></div>
+
+    <section class="overlay start" id="startScreen">
+      <div class="stripe"></div>
+      <p class="kicker">Zion Skank presents</p>
+      <h1>SKANK<br>RHYTHM</h1>
+      <p class="lede">Four lanes. One riddim. Tap when the gold hits the line and keep Zion dancing.</p>
+      <button type="button" class="cta" id="startBtn">Tap to start</button>
+      <button type="button" class="iconbtn startmute" id="startMuteBtn" aria-pressed="false">Sound on</button>
+      <p class="hint">Desktop: D F J K &nbsp;·&nbsp; Phone: tap the lanes</p>
+      <p class="meta">100 seconds &nbsp;·&nbsp; 86.69 BPM &nbsp;·&nbsp; measured from the track</p>
+    </section>
+
+    <section class="overlay results" id="resultsScreen" hidden>
+      <div class="stripe"></div>
+      <p class="kicker">Round complete</p>
+      <h2 id="gradeTitle">IRIE</h2>
+      <p class="grade-sub" id="gradeSub">Grade S</p>
+      <dl class="stats">
+        <div><dt>Score</dt><dd id="endScore">0</dd></div>
+        <div><dt>Accuracy</dt><dd id="endAcc">0%</dd></div>
+        <div><dt>Max combo</dt><dd id="endCombo">0</dd></div>
+        <div><dt>Perfect</dt><dd id="endPerfect">0</dd></div>
+      </dl>
+      <div class="result-actions">
+        <button type="button" class="cta" id="shareBtn">Share on X</button>
+        <button type="button" class="cta ghost" id="againBtn">Play again</button>
+      </div>
+      <a class="backlink" href="../">Back to zionskank.com</a>
+    </section>
+  </div>
+
+  <audio id="track" src="track.mp3" preload="auto" playsinline></audio>
+  <script src="game.js"></script>
+</body>
+</html>
