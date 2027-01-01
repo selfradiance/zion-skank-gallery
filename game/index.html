@@ -26,6 +26,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="sprites/01-idle-a.webp" type="image/webp">
+<link rel="preload" as="image" href="sprites/02-idle-b.webp" type="image/webp">
+<link rel="preload" as="image" href="sprites/03-skank-left.webp" type="image/webp">
+<link rel="preload" as="image" href="sprites/04-skank-right.webp" type="image/webp">
+<link rel="preload" as="image" href="sprites/05-hype.webp" type="image/webp">
+<link rel="preload" as="image" href="sprites/06-miss.webp" type="image/webp">
+<link rel="preload" as="image" href="sprites/07-victory.webp" type="image/webp">
 </head>
 <body>
   <div id="app">
@@ -53,7 +60,7 @@
       <p class="kicker">Zion Skank presents</p>
       <h1>SKANK<br>RHYTHM</h1>
       <p class="lede">Four lanes. One riddim. Tap when the gold hits the line and keep Zion dancing.</p>
-      <button type="button" class="cta" id="startBtn">Tap to start</button>
+      <button type="button" class="cta" id="startBtn" disabled>Loading Zion…</button>
       <button type="button" class="iconbtn startmute" id="startMuteBtn" aria-pressed="false">Sound on</button>
       <p class="hint">Desktop: D F J K &nbsp;·&nbsp; Phone: tap the lanes</p>
       <p class="meta">100 seconds &nbsp;·&nbsp; 86.69 BPM &nbsp;·&nbsp; measured from the track</p>

@@ -40,7 +40,7 @@ body{overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none
 .iconbtn:hover,.iconbtn:focus-visible{border-color:var(--gold);outline:none}
 
 .judgment{
-  position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);
+  position:absolute;left:50%;top:16%;transform:translate(-50%,-50%);
   z-index:3;font-family:var(--display);font-size:clamp(28px,8vw,54px);letter-spacing:.06em;
   pointer-events:none;text-shadow:0 4px 18px rgba(0,0,0,.55);
 }
@@ -70,9 +70,10 @@ h2{font-size:clamp(56px,16vw,96px);color:var(--gold)}
 }
 .cta.ghost{background:transparent;color:var(--bone);border:1px solid var(--rule)}
 .cta:hover,.cta:focus-visible{filter:brightness(1.08);outline:2px solid var(--gold);outline-offset:3px}
+.cta:disabled{opacity:.7;cursor:wait}
 .startmute{margin-top:10px;width:min(100%,360px);justify-content:center}
 
-.results{justify-content:center;background:rgba(12,11,9,.82)}
+.results{justify-content:flex-end;background:linear-gradient(180deg,rgba(12,11,9,.18) 0%,rgba(12,11,9,.72) 32%,rgba(12,11,9,.94) 58%)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 20px;max-width:420px}
 .stats div{border:1px solid var(--rule);background:rgba(22,20,15,.8);padding:12px 12px 10px}
 .stats dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
@@ -81,6 +82,7 @@ h2{font-size:clamp(56px,16vw,96px);color:var(--gold)}
 .backlink{margin-top:16px;color:var(--dim);text-underline-offset:4px}
 
 @media (max-width:859px){
+  .judgment{top:54%}
   .hud{padding-top:max(8px,env(safe-area-inset-top))}
   .hud-mid{position:absolute;left:12px;top:52px;text-align:left}
   .combo{font-size:22px}
@@ -89,7 +91,8 @@ h2{font-size:clamp(56px,16vw,96px);color:var(--gold)}
 }
 @media (min-width:860px){
   .overlay.start,.overlay.results{justify-content:center;padding-left:max(40px,8vw);max-width:640px;background:linear-gradient(90deg,rgba(12,11,9,.94) 0%,rgba(12,11,9,.78) 62%,rgba(12,11,9,.18) 100%)}
-  .results{max-width:none;background:rgba(12,11,9,.78)}
+  .results{max-width:none;background:linear-gradient(90deg,rgba(12,11,9,.94) 0%,rgba(12,11,9,.82) 46%,rgba(12,11,9,.22) 100%)}
+  .judgment{left:42%;top:18%}
   .overlay.start{padding-bottom:48px}
 }
 @media (prefers-reduced-motion:reduce){

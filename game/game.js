@@ -13,6 +13,20 @@
   const KEYS = { d: 0, f: 1, j: 2, k: 3, D: 0, F: 1, J: 2, K: 3 };
   const LANE_COLORS = ["#e23b2f", "#f0b429", "#2f9a55", "#f3ead4"];
   const WINDOWS = { perfect: 0.055, great: 0.095, good: 0.135 };
+  const SPRITE_W = 384;
+  const SPRITE_H = 512;
+  const ANCHOR_X = 183; // head / sunglasses center
+  const BASELINE_Y = 496; // lowest shoe pixel
+  const CHAR_H = 436; // dread top (~60) to baseline
+  const SPRITE_SRC = {
+    idleA: "sprites/01-idle-a.webp",
+    idleB: "sprites/02-idle-b.webp",
+    skankLeft: "sprites/03-skank-left.webp",
+    skankRight: "sprites/04-skank-right.webp",
+    hype: "sprites/05-hype.webp",
+    miss: "sprites/06-miss.webp",
+    victory: "sprites/07-victory.webp",
+  };
 
   const canvas = document.getElementById("stage");
   const ctx = canvas.getContext("2d");
@@ -45,7 +59,9 @@
     lastTs: 0,
     titleTime: 0,
     ended: false,
+    spritesReady: false,
   };
+  const sprites = {};
 
   function hash(n) {
     let x = (n * 1103515245 + 12345) >>> 0;
@@ -120,21 +136,29 @@
     const pad = 10;
     let lanes, zion;
     if (portrait) {
-      const laneTop = Math.max(248, h * 0.40);
+      const laneTop = Math.max(332, h * 0.46);
       const laneH = h - laneTop - Math.max(18, envBottom());
       const laneW = Math.min(w - pad * 2, 520);
       const laneX = (w - laneW) / 2;
       lanes = { x: laneX, y: laneTop, w: laneW, h: laneH, portrait: true };
-      zion = { x: w * 0.5, y: Math.min(laneTop * 0.52, 168), s: Math.min(w / 430, 0.86) };
+      if (state.mode === "results") {
+        const charH = Math.min(h * 0.30, w * 0.72);
+        zion = { x: w * 0.5, ground: h * 0.32, scale: charH / CHAR_H };
+      } else {
+        const charH = Math.min(laneTop - 58, w * 0.92);
+        zion = { x: w * 0.5, ground: laneTop - 6, scale: charH / CHAR_H };
+      }
     } else {
       const laneW = Math.min(420, w * 0.46);
       const laneX = w - laneW - Math.max(24, w * 0.04);
       lanes = { x: laneX, y: 78, w: laneW, h: h - 100, portrait: false };
       const title = state.mode === "title";
+      const results = state.mode === "results";
+      const charH = Math.min(h * 0.78, title || results ? w * 0.40 : laneX * 0.92);
       zion = {
-        x: title ? w * 0.70 : laneX * 0.46,
-        y: title ? h * 0.56 : h * 0.56,
-        s: Math.min((title ? w * 0.32 : laneX) / 300, h / 540),
+        x: title || results ? w * 0.72 : laneX * 0.48,
+        ground: Math.min(h * 0.92, h - 28),
+        scale: charH / CHAR_H,
       };
     }
     const hitY = lanes.y + lanes.h * 0.86;
@@ -290,6 +314,7 @@
   }
 
   async function startGame() {
+    if (!state.spritesReady) return;
     resetRound();
     startScreen.hidden = true;
     resultsScreen.hidden = true;
@@ -377,328 +402,58 @@
     ctx.fillRect((2 * w) / 3, 0, w / 3 + 1, 4);
   }
 
-  function drawBone(x1, y1, x2, y2, thick) {
-    ctx.strokeStyle = "#f4efe4";
-    ctx.lineWidth = thick;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(x1, y1);
-    ctx.lineTo(x2, y2);
-    ctx.stroke();
-    ctx.fillStyle = "#f7f2e8";
-    ctx.beginPath();
-    ctx.arc(x1, y1, thick * 0.62, 0, Math.PI * 2);
-    ctx.arc(x2, y2, thick * 0.62, 0, Math.PI * 2);
-    ctx.fill();
+  function loadSprites() {
+    const entries = Object.entries(SPRITE_SRC);
+    return Promise.all(entries.map(([key, src]) => new Promise((resolve, reject) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => { sprites[key] = img; resolve(); };
+      img.onerror = () => reject(new Error("Failed to load " + src));
+      img.src = src;
+    }))).then(() => {
+      state.spritesReady = true;
+      startBtn.disabled = false;
+      startBtn.textContent = "Tap to start";
+    }).catch(() => {
+      startBtn.disabled = false;
+      startBtn.textContent = "Tap to start";
+    });
   }
 
-  function drawHand(x, y, angle, scale) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(angle);
-    ctx.scale(scale, scale);
-    ctx.fillStyle = "#f3eee3";
-    ctx.beginPath();
-    ctx.ellipse(0, 1, 6.2, 7.2, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = "#e7dfd0";
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    const fingers = [
-      [-5.4, -7.2, -0.45, 9],
-      [-1.8, -10.2, -0.12, 11],
-      [2.2, -10.0, 0.12, 10.5],
-      [5.8, -7.4, 0.42, 9],
-    ];
-    ctx.strokeStyle = "#f6f1e6";
-    ctx.lineCap = "round";
-    for (const [fx, fy, rot, len] of fingers) {
-      ctx.save();
-      ctx.translate(fx, fy);
-      ctx.rotate(rot);
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(0, 2);
-      ctx.lineTo(0, -len);
-      ctx.stroke();
-      ctx.fillStyle = "#f7f2e8";
-      ctx.beginPath();
-      ctx.arc(0, -len, 1.7, 0, Math.PI * 2);
-      ctx.arc(0, 1.5, 1.6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-    ctx.save();
-    ctx.translate(-7.2, 1.5);
-    ctx.rotate(-1.05);
-    ctx.strokeStyle = "#f6f1e6";
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(0, 1);
-    ctx.lineTo(0, -8);
-    ctx.stroke();
-    ctx.fillStyle = "#f7f2e8";
-    ctx.beginPath();
-    ctx.arc(0, -8, 1.7, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-    ctx.restore();
-  }
-
-  function drawSneaker(x, y, flip) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(flip ? -1 : 1, 1);
-    ctx.fillStyle = "#d32f2f";
-    roundRect(-16, -10, 34, 16, 5);
-    ctx.fill();
-    ctx.fillStyle = "#f3ead4";
-    roundRect(-16, 3, 36, 6, 2);
-    ctx.fill();
-    ctx.fillStyle = "#f7f1e4";
-    ctx.fillRect(-4, -8, 10, 3);
-    ctx.strokeStyle = "#f7f1e4";
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(-2, -6);
-    ctx.lineTo(8, -1);
-    ctx.moveTo(0, -8);
-    ctx.lineTo(10, -3);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function drawDreads(cx, cy, sway, back) {
-    const locks = back
-      ? [
-          [-34, 10, 16, 86, "#5c3018"],
-          [-24, 0, 14, 100, "#7a3f1e"],
-          [-12, -8, 13, 110, "#6a381c"],
-          [0, -10, 13, 112, "#8a4a24"],
-          [12, -6, 13, 104, "#6a381c"],
-          [24, 2, 14, 96, "#7a3f1e"],
-          [34, 12, 15, 82, "#5c3018"],
-        ]
-      : [
-          [-38, 16, 11, 78, "#7a3f1e"],
-          [28, 16, 11, 76, "#6a381c"],
-          [-26, 6, 10, 58, "#8a4a24"],
-          [18, 6, 10, 56, "#8a4a24"],
-        ];
-    for (let i = 0; i < locks.length; i++) {
-      const [ox, oy, w, len, col] = locks[i];
-      const wobble = Math.sin(sway + i * 0.65) * (back ? 6 : 3.5);
-      ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.moveTo(cx + ox, cy + oy);
-      ctx.quadraticCurveTo(cx + ox + wobble - 1, cy + oy + len * 0.5, cx + ox + wobble * 1.3, cy + oy + len);
-      ctx.quadraticCurveTo(cx + ox + w * 0.5 + wobble * 1.3, cy + oy + len + 6, cx + ox + w + wobble * 1.15, cy + oy + len);
-      ctx.quadraticCurveTo(cx + ox + w + wobble, cy + oy + len * 0.5, cx + ox + w, cy + oy);
-      ctx.closePath();
-      ctx.fill();
-    }
+  function pickSprite(t) {
+    if (!state.spritesReady) return null;
+    if (state.mode === "results") return sprites.victory;
+    if (state.zionMood === "miss" && performance.now() < state.moodUntil) return sprites.miss;
+    const beat = Math.floor((t - BEAT0) / BEAT);
+    const odd = ((beat % 2) + 2) % 2 === 1;
+    if (state.mode === "play" && state.combo >= 10) return sprites.hype;
+    if (state.mode === "play") return odd ? sprites.skankRight : sprites.skankLeft;
+    return odd ? sprites.idleB : sprites.idleA;
   }
 
   function drawZion(L, t) {
+    const img = pickSprite(t);
+    if (!img) return;
     const z = L.zion;
-    const beat = (t - BEAT0) / BEAT;
-    const phase = beat * Math.PI * 2;
-    const now = performance.now();
-    let mood = state.zionMood;
-    if (now > state.moodUntil && state.mode === "play") {
-      mood = state.combo >= 12 ? "groove" : "idle";
-    }
-    if (state.mode === "title") mood = "groove";
-    if (state.mode === "results") mood = state.combo >= 8 || accuracy() >= 0.7 ? "groove" : "idle";
-
-    const groove = mood === "fire" ? 1.35 : mood === "groove" ? 1.12 : 1;
-    const miss = mood === "miss";
-    const bob = Math.sin(phase) * 7 * groove;
-    const step = Math.sin(phase) * 10 * groove;
-    const arm = Math.sin(phase + 0.4) * 0.38 * groove;
-    const nod = Math.sin(phase * 2) * 0.06 * groove;
-    const shrug = miss ? 0.18 : 0;
-    const stumble = miss ? Math.sin(now / 40) * 0.08 : 0;
+    const beatPos = (t - BEAT0) / BEAT;
+    const phase = beatPos - Math.floor(beatPos);
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const bounce = reduce ? 0 : Math.sin(phase * Math.PI) * 10 * z.scale;
+    const land = reduce ? 0 : Math.max(0, 1 - phase / 0.14);
+    const scaleX = z.scale * (1 + land * 0.035);
+    const scaleY = z.scale * (1 - land * 0.045);
 
     ctx.save();
-    ctx.translate(z.x, z.y + bob);
-    ctx.scale(z.s, z.s);
-    ctx.rotate(stumble);
-
-    // shadow
-    ctx.fillStyle = "rgba(0,0,0,.35)";
+    ctx.fillStyle = "rgba(0,0,0,.38)";
     ctx.beginPath();
-    ctx.ellipse(0, 132, 62, 10, 0, 0, Math.PI * 2);
+    ctx.ellipse(z.x, z.ground + 6, 54 * z.scale, 9 * z.scale, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    drawDreads(0, -78, phase, true);
-
-    // legs
-    const leftLift = Math.max(0, Math.sin(phase)) * 8 * groove;
-    const rightLift = Math.max(0, Math.sin(phase + Math.PI)) * 8 * groove;
-    drawBone(-16, 52, -20 - step * 0.15, 108 - leftLift, 7);
-    drawBone(16, 52, 20 + step * 0.15, 108 - rightLift, 7);
-    // baggy khaki pants
-    ctx.fillStyle = "#cbb892";
-    ctx.beginPath();
-    ctx.moveTo(-30, 34);
-    ctx.bezierCurveTo(-42, 62, -40, 92, -34, 112 - leftLift);
-    ctx.lineTo(-8, 112 - leftLift);
-    ctx.bezierCurveTo(-10, 86, -8, 60, -2, 40);
-    ctx.closePath();
-    ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(30, 34);
-    ctx.bezierCurveTo(42, 62, 40, 92, 34, 112 - rightLift);
-    ctx.lineTo(8, 112 - rightLift);
-    ctx.bezierCurveTo(10, 86, 8, 60, 2, 40);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = "#c2ae86";
-    ctx.fillRect(-12, 32, 24, 12);
-
-    drawSneaker(-22 - step * 0.1, 118 - leftLift, false);
-    drawSneaker(22 + step * 0.1, 118 - rightLift, true);
-    // pant cuffs over the shoes
-    ctx.fillStyle = "#cbb892";
-    ctx.beginPath();
-    ctx.ellipse(-21, 108 - leftLift, 15, 7, 0, 0, Math.PI * 2);
-    ctx.ellipse(21, 108 - rightLift, 15, 7, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // torso shirt
-    ctx.fillStyle = "#5f6d38";
-    ctx.beginPath();
-    ctx.moveTo(-30, -18);
-    ctx.lineTo(30, -18);
-    ctx.lineTo(34, 40);
-    ctx.lineTo(-34, 40);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = "#4e5a2e";
-    ctx.fillRect(-3, -16, 6, 54);
-    ctx.fillStyle = "#efe6cf";
-    for (let i = 0; i < 4; i++) {
-      ctx.beginPath();
-      ctx.arc(0, -6 + i * 12, 2.1, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    // collar / ribs hint
-    ctx.strokeStyle = "#efe6cf";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(-10, -16);
-    ctx.lineTo(0, -6);
-    ctx.lineTo(10, -16);
-    ctx.stroke();
-
-    // headphones around neck
-    ctx.lineWidth = 7;
-    ctx.strokeStyle = "#222";
-    ctx.beginPath();
-    ctx.arc(0, -8, 22, 0.15, Math.PI - 0.15);
-    ctx.stroke();
-    const cups = [
-      [-24, 6, "#e23b2f"],
-      [24, 6, "#2f9a55"],
-    ];
-    for (const [hx, hy, col] of cups) {
-      ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.arc(hx, hy, 11, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#f0b429";
-      ctx.beginPath();
-      ctx.arc(hx, hy, 6, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // arms + hands (both visible)
-    const lShoulder = [-28, -10];
-    const rShoulder = [28, -10];
-    const lElbow = [-46, 16 + Math.sin(phase) * 6];
-    const rElbow = [46, 16 + Math.sin(phase + Math.PI) * 6];
-    const lHand = [-52 - arm * 18, 48 - Math.abs(arm) * 16 + (miss ? -10 : 0)];
-    const rHand = [52 + arm * 18, 48 - Math.abs(arm) * 16 + (miss ? -10 : 0)];
-    if (miss) {
-      lHand[1] -= 8;
-      rHand[1] -= 8;
-    }
-    drawBone(lShoulder[0], lShoulder[1], lElbow[0], lElbow[1], 7);
-    drawBone(lElbow[0], lElbow[1], lHand[0], lHand[1], 6);
-    drawBone(rShoulder[0], rShoulder[1], rElbow[0], rElbow[1], 7);
-    drawBone(rElbow[0], rElbow[1], rHand[0], rHand[1], 6);
-    // sleeves
-    ctx.fillStyle = "#5f6d38";
-    ctx.beginPath();
-    ctx.ellipse(-34, -6, 12, 10, -0.4, 0, Math.PI * 2);
-    ctx.ellipse(34, -6, 12, 10, 0.4, 0, Math.PI * 2);
-    ctx.fill();
-    drawHand(lHand[0], lHand[1], -0.4 + arm, 1);
-    drawHand(rHand[0], rHand[1], 0.4 - arm, 1);
-
-    // neck
-    drawBone(0, -22, 0, -34, 7);
-
-    // head
-    ctx.save();
-    ctx.translate(0, -58);
-    ctx.rotate(nod + shrug);
-    ctx.fillStyle = "#f7f1e4";
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 28, 32, 0, 0, Math.PI * 2);
-    ctx.fill();
-    // cheekbones
-    ctx.fillStyle = "#efe6d4";
-    ctx.beginPath();
-    ctx.ellipse(-16, 8, 8, 6, 0, 0, Math.PI * 2);
-    ctx.ellipse(16, 8, 8, 6, 0, 0, Math.PI * 2);
-    ctx.fill();
-    // sockets under shades
-    ctx.fillStyle = "#1a140f";
-    ctx.beginPath();
-    ctx.ellipse(-11, -4, 8, 9, 0, 0, Math.PI * 2);
-    ctx.ellipse(11, -4, 8, 9, 0, 0, Math.PI * 2);
-    ctx.fill();
-    // nose
-    ctx.beginPath();
-    ctx.moveTo(0, 2);
-    ctx.lineTo(-4, 12);
-    ctx.lineTo(4, 12);
-    ctx.closePath();
-    ctx.fill();
-    // grin
-    ctx.fillStyle = "#f7f1e4";
-    ctx.beginPath();
-    ctx.ellipse(0, 18, 16, 8, 0, 0, Math.PI);
-    ctx.fill();
-    ctx.fillStyle = "#1a140f";
-    ctx.fillRect(-14, 16, 28, 3);
-    ctx.strokeStyle = "#d9d0c0";
-    ctx.lineWidth = 1;
-    for (let i = -12; i <= 12; i += 4) {
-      ctx.beginPath();
-      ctx.moveTo(i, 16);
-      ctx.lineTo(i, 24);
-      ctx.stroke();
-    }
-    // red sunglasses
-    ctx.fillStyle = "#d32222";
-    roundRect(-26, -12, 22, 14, 3);
-    ctx.fill();
-    roundRect(4, -12, 22, 14, 3);
-    ctx.fill();
-    ctx.fillRect(-5, -8, 10, 3);
-    ctx.fillStyle = "rgba(255,255,255,.18)";
-    ctx.fillRect(-23, -10, 8, 4);
-    ctx.fillRect(7, -10, 8, 4);
-    ctx.strokeStyle = "#8d1515";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(-26, -12, 22, 14);
-    ctx.strokeRect(4, -12, 22, 14);
-    ctx.restore();
-
-    drawDreads(0, -78, phase + 0.4, false);
+    ctx.translate(z.x, z.ground - bounce);
+    ctx.scale(scaleX, scaleY);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, -ANCHOR_X, -BASELINE_Y, SPRITE_W, SPRITE_H);
     ctx.restore();
   }
 
@@ -804,7 +559,7 @@
     const t = songTime();
     drawBackground(L, t);
     drawZion(L, t);
-    if (state.mode === "play" || state.mode === "results") drawLanes(L, t);
+    if (state.mode === "play") drawLanes(L, t);
     drawParticles(dt);
 
     for (let i = 0; i < LANES; i++) {
@@ -878,6 +633,7 @@
   window.addEventListener("resize", resize);
   resize();
   resetRound();
+  loadSprites();
   requestAnimationFrame(tick);
 
   // Expose a tiny hook for local verification only.
