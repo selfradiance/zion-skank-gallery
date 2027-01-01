@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <title>Skank Rhythm | Zion Skank</title>
-<meta name="description" content="Tap the skank with Zion Skank. A 100-second reggae rhythm game: red shades, gold downbeats, green combos.">
+<meta name="description" content="Your taps make Zion dance. A 38-second reggae rhythm game timed to the real beat.">
 <link rel="canonical" href="https://zionskank.com/game/">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/icon-32.png">
 <link rel="apple-touch-icon" href="../assets/brand/icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zion Skank">
 <meta property="og:title" content="Skank Rhythm | Zion Skank">
-<meta property="og:description" content="Tap the skank with Zion Skank. A 100-second reggae rhythm game timed to the real beat.">
+<meta property="og:description" content="Your taps make Zion dance. A 38-second reggae rhythm game timed to the real beat.">
 <meta property="og:url" content="https://zionskank.com/game/">
 <meta property="og:image" content="https://zionskank.com/game/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Skank Rhythm: Zion Skank dancing beside falling reggae notes">
+<meta property="og:image:alt" content="Skank Rhythm: Zion Skank dancing center stage as notes fly toward him">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Skank Rhythm | Zion Skank">
-<meta name="twitter:description" content="Tap the skank with Zion Skank. A 100-second reggae rhythm game timed to the real beat.">
+<meta name="twitter:description" content="Your taps make Zion dance. A 38-second reggae rhythm game timed to the real beat.">
 <meta name="twitter:image" content="https://zionskank.com/game/og.jpg">
 <meta name="theme-color" content="#0c0b09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,6 +33,7 @@
 <link rel="preload" as="image" href="sprites/05-hype.webp" type="image/webp">
 <link rel="preload" as="image" href="sprites/06-miss.webp" type="image/webp">
 <link rel="preload" as="image" href="sprites/07-victory.webp" type="image/webp">
+<link rel="preload" as="fetch" href="track.mp3" type="audio/mpeg" crossorigin>
 </head>
 <body>
   <div id="app">
@@ -54,21 +55,23 @@
     </header>
 
     <div class="judgment" id="judgment" hidden></div>
+    <p class="audio-error" id="audioError" hidden></p>
 
     <section class="overlay start" id="startScreen">
       <div class="stripe"></div>
       <p class="kicker">Zion Skank presents</p>
       <h1>SKANK<br>RHYTHM</h1>
-      <p class="lede">Four lanes. One riddim. Tap when the gold hits the line and keep Zion dancing.</p>
-      <button type="button" class="cta" id="startBtn" disabled>Loading Zion…</button>
+      <p class="lede">Your taps make Zion dance. Hit each note as it reaches him: skank left, skank right, hype, kick.</p>
+      <p class="load-status" id="loadStatus">Loading Zion and the riddim…</p>
+      <button type="button" class="cta" id="startBtn" disabled>Loading…</button>
       <button type="button" class="iconbtn startmute" id="startMuteBtn" aria-pressed="false">Sound on</button>
-      <p class="hint">Desktop: D F J K &nbsp;·&nbsp; Phone: tap the lanes</p>
-      <p class="meta">100 seconds &nbsp;·&nbsp; 86.69 BPM &nbsp;·&nbsp; measured from the track</p>
+      <p class="hint">Desktop: D F J K &nbsp;·&nbsp; Phone: tap a pad</p>
+      <p class="meta">38 seconds &nbsp;·&nbsp; 86.69 BPM &nbsp;·&nbsp; measured from the track</p>
     </section>
 
     <section class="overlay results" id="resultsScreen" hidden>
       <div class="stripe"></div>
-      <p class="kicker">Round complete</p>
+      <p class="kicker" id="replayKicker">Your routine</p>
       <h2 id="gradeTitle">IRIE</h2>
       <p class="grade-sub" id="gradeSub">Grade S</p>
       <dl class="stats">
@@ -79,13 +82,14 @@
       </dl>
       <div class="result-actions">
         <button type="button" class="cta" id="shareBtn">Share on X</button>
+        <button type="button" class="cta ghost" id="downloadBtn">Download score card</button>
+        <a class="cta ghost" id="youtubeBtn" href="https://www.youtube.com/@zionskankgroove" target="_blank" rel="noopener noreferrer">Hear the full track</a>
         <button type="button" class="cta ghost" id="againBtn">Play again</button>
       </div>
       <a class="backlink" href="../">Back to zionskank.com</a>
     </section>
   </div>
 
-  <audio id="track" src="track.mp3" preload="auto" playsinline></audio>
   <script src="game.js"></script>
 </body>
 </html>
